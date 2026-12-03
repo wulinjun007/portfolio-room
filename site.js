@@ -1,7 +1,7 @@
 /* Dmitrii Nesterov, the room (built from index.html). Needs window.DN_BASE = the folder these files are in. */
 (() => {
   const B = window.DN_BASE || '';
-  const markup = "<canvas id=\"scene\"></canvas>\n\n<div id=\"loader\" aria-live=\"polite\">\n  <canvas id=\"sigCv\"></canvas><canvas id=\"sigCrt\"></canvas>\n  <div class=\"osd ch\" id=\"sigCh\">CH 01</div>\n  <div class=\"osd mid\">\n    <div class=\"cells\" id=\"sigCells\" role=\"progressbar\" aria-label=\"Loading\"></div>\n  </div>\n  <div class=\"osd bl\" id=\"sigState\">AUTO SEARCH</div>\n</div>\n\n<div class=\"act-hint\" id=\"actHint\" aria-hidden=\"true\"></div>\n<div class=\"tape-layer\" id=\"tapeLayer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"作品磁带\" aria-hidden=\"true\">\n  <div class=\"tside\" aria-hidden=\"true\"></div><div class=\"tside\" aria-hidden=\"true\"></div><div class=\"tside\" aria-hidden=\"true\"></div>\n  <div class=\"tcase\">\n    <div class=\"tape\"><img src=\"projects/vhs-c.png\" alt=\"\"><div class=\"label\"><span id=\"tapeLabel\"></span></div><div class=\"stick-pin\"><button class=\"sticker\" id=\"tapeSticker\" type=\"button\"><span>查看作品</span><svg class=\"arr\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 19.2c3.1-3.4 6.6-7.6 13.6-13.9M10.6 5.6c2.4-.5 5-.6 7.6-.4.4 2.6.2 5.2-.3 7.9\"/></svg></button></div></div>\n    <div class=\"sleeve\" id=\"tapeSleeve\"></div>\n  </div>\n  <button id=\"tapeOpenDetail\" class=\"tape-open-detail\" type=\"button\">查看此作品 ↗</button><div class=\"tape-tip\">点击封面查看</div>\n  <div class=\"tape-nav\"><button id=\"tapePrev\" aria-label=\"上一张磁带\">← 上一个</button><button class=\"tape-close\" id=\"tapeClose\">返回 ✕</button><button id=\"tapeNext\" aria-label=\"下一张磁带\">下一个 →</button></div>\n</div>\n<div class=\"vid-layer\" id=\"vidLayer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Project video\" aria-hidden=\"true\">\n  <div class=\"vid-box\"><video id=\"vidEl\" playsinline controls preload=\"none\"></video></div>\n  <button class=\"vid-close\" id=\"vidClose\" type=\"button\">关闭 ✕</button>\n</div>\n<div class=\"pager-layer\" id=\"pagerLayer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"联系我\" aria-hidden=\"true\">\n  <div class=\"pager\" id=\"pager\">\n    <img src=\"objects/pager-c.png\" alt=\"\" id=\"pagerImg\">\n    <div class=\"pg-lcd\" aria-live=\"polite\"><div class=\"l1\"><b id=\"pgHead\"></b><b id=\"pgIdx\"></b></div><div class=\"l2\" id=\"pgLine\"><span id=\"pgText\"></span></div></div>\n    <i class=\"pg-led\" aria-hidden=\"true\"></i>\n    <button class=\"pg-btn\" data-a=\"prev\" style=\"left:9.9%;top:55.2%;width:20.6%;height:11%\" aria-label=\"上一条\"></button>\n    <button class=\"pg-btn\" data-a=\"next\" style=\"left:30.9%;top:55.2%;width:20.1%;height:11%\" aria-label=\"下一条\"></button>\n    <button class=\"pg-btn\" data-a=\"copy\" style=\"left:51.5%;top:55.2%;width:22%;height:11%\" aria-label=\"复制\"></button>\n    <button class=\"pg-btn\" data-a=\"prev\" style=\"left:81%;top:10.3%;width:9.6%;height:26.4%\" aria-label=\"上一条\"></button>\n    <button class=\"pg-btn\" data-a=\"next\" style=\"left:81%;top:38%;width:9.6%;height:26.2%\" aria-label=\"下一条\"></button>\n    <button class=\"pg-btn\" data-a=\"open\" style=\"left:73.5%;top:73.7%;width:20.1%;height:16.7%\" aria-label=\"打开\"></button>\n    <button class=\"pager-close\" id=\"pagerClose\">返回 ✕</button>\n  </div>\n</div>\n<div style=\"--i:0\" class=\"ui name\" id=\"logo\" aria-label=\"吴林骏作品集\">WU LINJUN</div>\n<div style=\"--i:1\" class=\"ui status\"><span class=\"main\"><span class=\"lead\">探索我的 </span><span class=\"swap\" id=\"statusWord\">作品</span></span><span class=\"alt\">Esc — 返回房间</span></div>\n<div style=\"--i:2\" class=\"ui topright\">\n  <a class=\"contacts\" href=\"mailto:15723126646@163.com\">联系我</a>\n  <button class=\"tilt\" id=\"tilt\" aria-pressed=\"false\">重力感应关闭</button>\n  <button class=\"sound\" id=\"sound\" aria-label=\"Sound\" aria-pressed=\"false\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <path d=\"M4 9.5h3.2L12 5.5v13l-4.8-4H4z\"/>\n      <path class=\"w w1\" d=\"M15.5 9.2a4 4 0 0 1 0 5.6\"/>\n      <path class=\"w w2\" d=\"M18 6.8a7.5 7.5 0 0 1 0 10.4\"/>\n      <path class=\"x\" d=\"M16 10l4 4M20 10l-4 4\"/>\n    </svg><span class=\"lbl\">声音关闭</span>\n  </button>\n</div>\n<div style=\"--i:6\" class=\"ui side l\" id=\"clockBcn\">SH 00:00:00</div>\n<button style=\"--i:3\" class=\"ui side r legal-link\" id=\"legalLink\" aria-haspopup=\"dialog\" aria-label=\"Intellectual property notice\">版权说明</button>\n<div style=\"--i:5\" class=\"ui skills\"><span>GAME INTERACTION<br>DESIGNER</span><span>GAME DESIGNER</span></div>\n<div class=\"ui thought\" id=\"thought\" aria-live=\"polite\"></div>\n<button style=\"--i:4\" class=\"ui memories\" id=\"memories\" aria-haspopup=\"dialog\" aria-label=\"打开 memories\">\n  <span class=\"mem-pic\"><img alt=\"\" id=\"memImg\"><i class=\"empty\"></i></span>\n  <span class=\"mem-txt\"><i id=\"memCount\">0/17</i> 已发现 <span class=\"mem-arr\">↗</span></span>\n</button>\n<div class=\"nb-layer\" id=\"nbLayer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"探索记录\" aria-hidden=\"true\">\n  <div class=\"nb\" id=\"nb\">\n    <div class=\"nb-board l\"></div><div class=\"nb-board r\"></div>\n    <div class=\"nb-page l\" id=\"nbL\"></div>\n    <div class=\"nb-page r\" id=\"nbR\"></div>\n    <div class=\"nb-spine\" aria-hidden=\"true\"></div>\n    <div class=\"nb-shade\" id=\"nbShade\" aria-hidden=\"true\"></div>\n    <canvas class=\"nb-cover\" id=\"nbCover\" aria-hidden=\"true\"></canvas>\n    <button class=\"nb-btn nb-prev\" id=\"nbPrev\" aria-label=\"Previous pages\">&larr; back</button>\n    <button class=\"nb-btn nb-next\" id=\"nbNext\" aria-label=\"Next pages\">next &rarr;</button>\n    <button class=\"nb-close\" id=\"nbClose\">返回 ✕</button>\n  </div>\n  <div class=\"nb-sheet\" id=\"nbSheet\"></div>\n  <button class=\"nb-close nb-list-close\" id=\"nbListClose\">返回 ✕</button>\n</div>\n<div class=\"legal\" id=\"legal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"legalTitle\" aria-hidden=\"true\">\n  <div class=\"legal-card\">\n    <button class=\"legal-close\" id=\"legalClose\">关闭 ✕</button>\n    <div class=\"kicker\">Intellectual property notice</div>\n    <h2 id=\"legalTitle\">A note on the objects</h2>\n    <p>This room is a personal creative space, a visual representation of the designer's interests, inspirations, and cultural influences.</p>\n    <p>Some of the objects featured here are inspired by, reference, or depict products, characters, brands, artworks, and fictional universes created by their respective owners.</p>\n    <p>All trademarks, character names, product designs, and referenced intellectual property belong to their respective owners. Their appearance in this portfolio is intended solely to communicate personal interests, creative inspiration, and the stories behind the objects.</p>\n    <p>No affiliation, sponsorship, endorsement, or partnership with any of the referenced brands, creators, or rights holders is claimed or implied.</p>\n    <p>We sincerely appreciate the creators, artists, designers, studios, and companies whose work has shaped the culture and inspired this project.</p>\n    \n    <p>All rights to third-party intellectual property remain with their respective owners. If you are a rights holder and have concerns regarding any material featured here, please <a href=\"#\" id=\"legalContact\">contact us</a>.</p>\n  </div>\n</div>\n<nav class=\"ui gal\" aria-label=\"Projects\">\n  <button id=\"prev\" aria-label=\"上一个作品\">← 上一个</button>\n  <a id=\"gLink\" href=\"#\" aria-label=\"Check out the project\"><span class=\"idx\" id=\"gIdx\">01 / 05</span><span class=\"nm\" id=\"gName\">—</span><span class=\"arr\">↗</span></a>\n  <button id=\"next\" aria-label=\"下一个作品\">下一个 →</button>\n</nav>\n<div class=\"paper-layer\" id=\"paper\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Note\" aria-hidden=\"true\">\n  <div class=\"sr-only\" id=\"paperText\"></div>\n  <div class=\"polaroid\" id=\"polaroid\" aria-hidden=\"true\">\n    <div class=\"pl-photo\"><img alt=\"\" id=\"plImg\"><i class=\"dev\"></i></div>\n    <div class=\"pl-caption\"><h3 id=\"plTitle\"></h3><div id=\"plText\"></div></div>\n  </div>\n  <div class=\"gold-pl\" id=\"goldPl\" aria-hidden=\"true\"><i id=\"goldPlPhoto\"></i></div>\n  <div class=\"paper-obj\" id=\"paperObj\"><img alt=\"\" id=\"paperObjImg\">\n    <div class=\"mini-tv\" aria-hidden=\"true\">\n      <img class=\"mt-body\" src=\"objects/tv.png\" alt=\"\">\n      <div class=\"mt-screen\"><img alt=\"\" id=\"miniTvImg\"><i class=\"mt-scan\"></i><i class=\"mt-roll\"></i><i class=\"mt-glare\"></i><i class=\"mt-reflect\"></i><span class=\"mt-osd\">PLAY &#9654;</span></div>\n    </div>\n  </div>\n  <div class=\"paper-actions\" id=\"paperActions\">\n    <a style=\"display:none\" class=\"paper-save\" id=\"paperSave\" download=\"contact.vcf\">Save contact ↓</a>\n    <button class=\"paper-close\" id=\"paperClose\">Fold it back ✕</button>\n  </div>\n</div>\n\n\n\n<nav class=\"vp-nav\" id=\"vpNav\" aria-label=\"Tape controls\"><button data-vp=\"rew\" aria-label=\"Rewind 10 seconds\">◀◀ Rew</button><button data-vp=\"play\" id=\"vpPlay\">❚❚ Pause</button><button data-vp=\"ff\" aria-label=\"Fast forward 10 seconds\">FF ▶▶</button><button data-vp=\"stop\" class=\"vp-stop\"><span class=\"t\">Eject ⏏</span><span class=\"c\">Turn off camera &amp; stop recording</span></button></nav>\n<div class=\"ft-wrap\" id=\"ftWrap\" aria-hidden=\"true\"><div class=\"ft-gap\" id=\"ftGap\"></div><div class=\"ft\" id=\"ft\"><div class=\"ft-top\"><img src=\"projects/vhs-c.png\" alt=\"\"><div class=\"label\"><span id=\"ftLabel\"></span></div><div class=\"stick-pin\"><span class=\"sticker\" id=\"ftSticker\"><span>查看作品</span><svg class=\"arr\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 19.2c3.1-3.4 6.6-7.6 13.6-13.9M10.6 5.6c2.4-.5 5-.6 7.6-.4.4 2.6.2 5.2-.3 7.9\"/></svg></span></div></div><div class=\"ft-front\"></div></div></div>\n<div class=\"tv-tip\" id=\"tvTip\" aria-hidden=\"true\"><div class=\"card\">点击按钮切换作品</div></div>\n<div class=\"tag\" id=\"tag\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path id=\"tagRing\"/></svg><i id=\"tagText\">进入<br>作品集</i></div><button id=\"openTvAccessible\" class=\"open-tv-accessible\" type=\"button\">打开作品集 ↗</button><button id=\"returnRoom\" class=\"room-return\" type=\"button\">← 返回房间</button>";
+  const markup = "<canvas id=\"scene\"></canvas>\n\n<div id=\"loader\" aria-live=\"polite\">\n  <canvas id=\"sigCv\"></canvas><canvas id=\"sigCrt\"></canvas>\n  <div class=\"osd ch\" id=\"sigCh\">CH 01</div>\n  <div class=\"osd mid\">\n    <div class=\"cells\" id=\"sigCells\" role=\"progressbar\" aria-label=\"加载中\"></div>\n  </div>\n  <div class=\"osd bl\" id=\"sigState\">正在加载</div>\n</div>\n\n<div class=\"act-hint\" id=\"actHint\" aria-hidden=\"true\"></div>\n<div class=\"tape-layer\" id=\"tapeLayer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"作品磁带\" aria-hidden=\"true\">\n  <div class=\"tside\" aria-hidden=\"true\"></div><div class=\"tside\" aria-hidden=\"true\"></div><div class=\"tside\" aria-hidden=\"true\"></div>\n  <div class=\"tcase\">\n    <div class=\"tape\"><img src=\"projects/vhs-c.png\" alt=\"\"><div class=\"label\"><span id=\"tapeLabel\"></span></div><div class=\"stick-pin\"><button class=\"sticker\" id=\"tapeSticker\" type=\"button\"><span>查看作品</span><svg class=\"arr\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 19.2c3.1-3.4 6.6-7.6 13.6-13.9M10.6 5.6c2.4-.5 5-.6 7.6-.4.4 2.6.2 5.2-.3 7.9\"/></svg></button></div></div>\n    <div class=\"sleeve\" id=\"tapeSleeve\"></div>\n  </div>\n  <button id=\"tapeOpenDetail\" class=\"tape-open-detail\" type=\"button\">查看此作品 ↗</button><div class=\"tape-tip\">点击封面查看</div>\n  <div class=\"tape-nav\"><button id=\"tapePrev\" aria-label=\"上一张磁带\">← 上一个</button><button class=\"tape-close\" id=\"tapeClose\">返回 ✕</button><button id=\"tapeNext\" aria-label=\"下一张磁带\">下一个 →</button></div>\n</div>\n<div class=\"vid-layer\" id=\"vidLayer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"项目视频\" aria-hidden=\"true\">\n  <div class=\"vid-box\"><video id=\"vidEl\" playsinline controls preload=\"none\"></video></div>\n  <button class=\"vid-close\" id=\"vidClose\" type=\"button\">关闭 ✕</button>\n</div>\n<div class=\"pager-layer\" id=\"pagerLayer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"联系我\" aria-hidden=\"true\">\n  <div class=\"pager\" id=\"pager\">\n    <img src=\"objects/pager-c.png\" alt=\"\" id=\"pagerImg\">\n    <div class=\"pg-lcd\" aria-live=\"polite\"><div class=\"l1\"><b id=\"pgHead\"></b><b id=\"pgIdx\"></b></div><div class=\"l2\" id=\"pgLine\"><span id=\"pgText\"></span></div></div>\n    <i class=\"pg-led\" aria-hidden=\"true\"></i>\n    <button class=\"pg-btn\" data-a=\"prev\" style=\"left:9.9%;top:55.2%;width:20.6%;height:11%\" aria-label=\"上一条\"></button>\n    <button class=\"pg-btn\" data-a=\"next\" style=\"left:30.9%;top:55.2%;width:20.1%;height:11%\" aria-label=\"下一条\"></button>\n    <button class=\"pg-btn\" data-a=\"copy\" style=\"left:51.5%;top:55.2%;width:22%;height:11%\" aria-label=\"复制\"></button>\n    <button class=\"pg-btn\" data-a=\"prev\" style=\"left:81%;top:10.3%;width:9.6%;height:26.4%\" aria-label=\"上一条\"></button>\n    <button class=\"pg-btn\" data-a=\"next\" style=\"left:81%;top:38%;width:9.6%;height:26.2%\" aria-label=\"下一条\"></button>\n    <button class=\"pg-btn\" data-a=\"open\" style=\"left:73.5%;top:73.7%;width:20.1%;height:16.7%\" aria-label=\"打开\"></button>\n    <button class=\"pager-close\" id=\"pagerClose\">返回 ✕</button>\n  </div>\n</div>\n<div style=\"--i:0\" class=\"ui name\" id=\"logo\" aria-label=\"吴林骏作品集\">WU LINJUN</div>\n<div style=\"--i:1\" class=\"ui status\"><span class=\"main\"><span class=\"lead\">探索我的 </span><span class=\"swap\" id=\"statusWord\">作品</span></span><span class=\"alt\">Esc — 返回房间</span></div>\n<div style=\"--i:2\" class=\"ui topright\">\n  <a class=\"contacts\" href=\"mailto:15723126646@163.com\">联系我</a>\n  <button class=\"tilt\" id=\"tilt\" aria-pressed=\"false\">重力感应关闭</button>\n  <button class=\"sound\" id=\"sound\" aria-label=\"声音\" aria-pressed=\"false\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n      <path d=\"M4 9.5h3.2L12 5.5v13l-4.8-4H4z\"/>\n      <path class=\"w w1\" d=\"M15.5 9.2a4 4 0 0 1 0 5.6\"/>\n      <path class=\"w w2\" d=\"M18 6.8a7.5 7.5 0 0 1 0 10.4\"/>\n      <path class=\"x\" d=\"M16 10l4 4M20 10l-4 4\"/>\n    </svg><span class=\"lbl\">声音关闭</span>\n  </button>\n</div>\n<div style=\"--i:6\" class=\"ui side l\" id=\"clockBcn\">SH 00:00:00</div>\n<button style=\"--i:3\" class=\"ui side r legal-link\" id=\"legalLink\" aria-haspopup=\"dialog\" aria-label=\"知识产权说明\">版权说明</button>\n<div style=\"--i:5\" class=\"ui skills\"><span>游戏交互<br>设计师</span><span>游戏策划</span></div>\n<div class=\"ui thought\" id=\"thought\" aria-live=\"polite\"></div>\n<button style=\"--i:4\" class=\"ui memories\" id=\"memories\" aria-haspopup=\"dialog\" aria-label=\"打开探索记录\">\n  <span class=\"mem-pic\"><img alt=\"\" id=\"memImg\"><i class=\"empty\"></i></span>\n  <span class=\"mem-txt\"><i id=\"memCount\">0/17</i> 已发现 <span class=\"mem-arr\">↗</span></span>\n</button>\n<div class=\"nb-layer\" id=\"nbLayer\" role=\"dialog\" aria-modal=\"true\" aria-label=\"探索记录\" aria-hidden=\"true\">\n  <div class=\"nb\" id=\"nb\">\n    <div class=\"nb-board l\"></div><div class=\"nb-board r\"></div>\n    <div class=\"nb-page l\" id=\"nbL\"></div>\n    <div class=\"nb-page r\" id=\"nbR\"></div>\n    <div class=\"nb-spine\" aria-hidden=\"true\"></div>\n    <div class=\"nb-shade\" id=\"nbShade\" aria-hidden=\"true\"></div>\n    <canvas class=\"nb-cover\" id=\"nbCover\" aria-hidden=\"true\"></canvas>\n    <button class=\"nb-btn nb-prev\" id=\"nbPrev\" aria-label=\"上一页\">&larr; 上一页</button>\n    <button class=\"nb-btn nb-next\" id=\"nbNext\" aria-label=\"下一页\">下一页 &rarr;</button>\n    <button class=\"nb-close\" id=\"nbClose\">返回 ✕</button>\n  </div>\n  <div class=\"nb-sheet\" id=\"nbSheet\"></div>\n  <button class=\"nb-close nb-list-close\" id=\"nbListClose\">返回 ✕</button>\n</div>\n<div class=\"legal\" id=\"legal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"legalTitle\" aria-hidden=\"true\">\n  <div class=\"legal-card\">\n    <button class=\"legal-close\" id=\"legalClose\">关闭 ✕</button>\n    <div class=\"kicker\">知识产权说明</div>\n    <h2 id=\"legalTitle\">关于房间里的物件</h2>\n    <p>这个房间是个人创作空间，以视觉形式展现设计师的兴趣、灵感和文化影响。</p>\n    <p>房间中的部分物件受到产品、角色、品牌、艺术作品和虚构世界的启发，或对其进行了引用和呈现；这些内容由各自的权利人创作。</p>\n    <p>所有商标、角色名称、产品设计及所引用的知识产权均归各自权利人所有。在本作品集中展示它们仅用于表达个人兴趣、创作灵感和物件背后的故事。</p>\n    <p>这里不声明或暗示与所引用的品牌、创作者或权利人存在从属、赞助、认可或合作关系。</p>\n    <p>衷心感谢塑造这些文化并为本项目带来灵感的创作者、艺术家、设计师、工作室和公司。</p>\n    \n    <p>第三方知识产权的所有权利仍归各自权利人所有。如您是权利人，对这里展示的任何素材有疑问，请<a href=\"#\" id=\"legalContact\">联系我们</a>。</p>\n  </div>\n</div>\n<nav class=\"ui gal\" aria-label=\"作品目录\">\n  <button id=\"prev\" aria-label=\"上一个作品\">← 上一个</button>\n  <a id=\"gLink\" href=\"#\" aria-label=\"查看作品\"><span class=\"idx\" id=\"gIdx\">01 / 05</span><span class=\"nm\" id=\"gName\">—</span><span class=\"arr\">↗</span></a>\n  <button id=\"next\" aria-label=\"下一个作品\">下一个 →</button>\n</nav>\n<div class=\"paper-layer\" id=\"paper\" role=\"dialog\" aria-modal=\"true\" aria-label=\"物件说明\" aria-hidden=\"true\">\n  <div class=\"sr-only\" id=\"paperText\"></div>\n  <div class=\"polaroid\" id=\"polaroid\" aria-hidden=\"true\">\n    <div class=\"pl-photo\"><img alt=\"\" id=\"plImg\"><i class=\"dev\"></i></div>\n    <div class=\"pl-caption\"><h3 id=\"plTitle\"></h3><div id=\"plText\"></div></div>\n  </div>\n  <div class=\"gold-pl\" id=\"goldPl\" aria-hidden=\"true\"><i id=\"goldPlPhoto\"></i></div>\n  <div class=\"paper-obj\" id=\"paperObj\"><img alt=\"\" id=\"paperObjImg\">\n    <div class=\"mini-tv\" aria-hidden=\"true\">\n      <img class=\"mt-body\" src=\"objects/tv.png\" alt=\"\">\n      <div class=\"mt-screen\"><img alt=\"\" id=\"miniTvImg\"><i class=\"mt-scan\"></i><i class=\"mt-roll\"></i><i class=\"mt-glare\"></i><i class=\"mt-reflect\"></i><span class=\"mt-osd\">播放 &#9654;</span></div>\n    </div>\n  </div>\n  <div class=\"paper-actions\" id=\"paperActions\">\n    <a style=\"display:none\" class=\"paper-save\" id=\"paperSave\" download=\"contact.vcf\">保存联系方式 ↓</a>\n    <button class=\"paper-close\" id=\"paperClose\">收起 ✕</button>\n  </div>\n</div>\n\n\n\n<nav class=\"vp-nav\" id=\"vpNav\" aria-label=\"磁带控制\"><button data-vp=\"rew\" aria-label=\"后退 10 秒\">◀◀ 后退</button><button data-vp=\"play\" id=\"vpPlay\">❚❚ 暂停</button><button data-vp=\"ff\" aria-label=\"前进 10 秒\">前进 ▶▶</button><button data-vp=\"stop\" class=\"vp-stop\"><span class=\"t\">退出 ⏏</span><span class=\"c\">关闭相机并停止录制</span></button></nav>\n<div class=\"ft-wrap\" id=\"ftWrap\" aria-hidden=\"true\"><div class=\"ft-gap\" id=\"ftGap\"></div><div class=\"ft\" id=\"ft\"><div class=\"ft-top\"><img src=\"projects/vhs-c.png\" alt=\"\"><div class=\"label\"><span id=\"ftLabel\"></span></div><div class=\"stick-pin\"><span class=\"sticker\" id=\"ftSticker\"><span>查看作品</span><svg class=\"arr\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4.5 19.2c3.1-3.4 6.6-7.6 13.6-13.9M10.6 5.6c2.4-.5 5-.6 7.6-.4.4 2.6.2 5.2-.3 7.9\"/></svg></span></div></div><div class=\"ft-front\"></div></div></div>\n<div class=\"tv-tip\" id=\"tvTip\" aria-hidden=\"true\"><div class=\"card\">点击按钮切换作品</div></div>\n<div class=\"tag\" id=\"tag\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><path id=\"tagRing\"/></svg><i id=\"tagText\">进入<br>作品集</i></div><button id=\"openTvAccessible\" class=\"open-tv-accessible\" type=\"button\">打开作品集 ↗</button><button id=\"returnRoom\" class=\"room-return\" type=\"button\">← 返回房间</button>";
   // the room's markup goes straight into <body> (not into Tilda's block), its pictures from the asset folder
   document.body.insertAdjacentHTML('afterbegin', markup.replace(/(src|href)="((?:objects|projects)\/)/g, '$1="' + B + '$2'));
 })();
@@ -762,7 +762,7 @@ const TAPES = WORKS.map(w => ({ title:w.title, tag:w.tag, slug:w.slug, sticker:w
     const calm = locked ? Math.max(0, 1 - (now - G2.lockAt) / 450) : 1;   // the tube flattens out into the room
     crtPresent(now, u, calm);
     sigCh.textContent = locked ? 'CH 02' : 'CH ' + String(1 + (now / 420 | 0) % 12).padStart(2, '0');   // the search steps through the channels
-    sigState.textContent = locked ? 'PLAY ▶' : 'AUTO SEARCH' + '.'.repeat(1 + (now / 380 | 0) % 3);
+    sigState.textContent = locked ? '播放 ▶' : '正在加载' + '.'.repeat(1 + (now / 380 | 0) % 3);
   }
 
   let loaded = 0;
@@ -1461,27 +1461,27 @@ void main(){
   function overScreen(e) { return inRect(e, SCR); }
   // the set's own buttons run the channels (back final.jpg pixels); live only while we're at the TV
   const VCR = [
-    { id: 'ch-up',   r: [1495, 812, 1535, 825], hint: '下一个频道', badge: 'Next<br>channel',     act: () => go(1) },
-    { id: 'ch-down', r: [1495, 830, 1535, 844], hint: '上一个频道', badge: 'Previous<br>channel', act: () => go(-1) },
-    { id: 'ff',      r: [1350, 868, 1385, 891], hint: '下一个频道', badge: 'Next<br>channel',     act: () => go(1) },
-    { id: 'rew',     r: [1272, 868, 1308, 891], hint: '上一个频道', badge: 'Previous<br>channel', act: () => go(-1) },
+    { id: 'ch-up',   r: [1495, 812, 1535, 825], hint: '下一个频道', badge: '下一个<br>频道',     act: () => go(1) },
+    { id: 'ch-down', r: [1495, 830, 1535, 844], hint: '上一个频道', badge: '上一个<br>频道', act: () => go(-1) },
+    { id: 'ff',      r: [1350, 868, 1385, 891], hint: '下一个频道', badge: '下一个<br>频道',     act: () => go(1) },
+    { id: 'rew',     r: [1272, 868, 1308, 891], hint: '上一个频道', badge: '上一个<br>频道', act: () => go(-1) },
     { id: 'play',    r: [1308, 868, 1350, 891], hint: '查看作品', badge: '查看<br>作品', act: () => { if (!G.active) openTape(); } },
-    { id: 'stop',    r: [1237, 868, 1272, 891], hint: 'Turn off the TV', badge: 'Turn<br>it off',      act: () => zoomTo(1) },
-    { id: 'eject',   r: [1184, 836, 1214, 852], hint: 'Eject the tape to see the details', act: () => openTape() },
-    { id: 'door',    r: [1232, 806, 1472, 846], hint: 'Eject the tape to see the details', act: () => openTape() },
-    { id: 'power',   r: [1184, 864, 1212, 891], hint: 'Turn off the TV', badge: 'Turn<br>it off',      act: () => zoomTo(1) },
-    { id: 'vol-down', r: [1492, 850, 1514, 863], hint: 'Volume down', act: () => showVolume(Sound.volume(-1)) },
-    { id: 'vol-up',   r: [1515, 850, 1538, 863], hint: 'Volume up', act: () => showVolume(Sound.volume(1)) },
+    { id: 'stop',    r: [1237, 868, 1272, 891], hint: '返回房间', badge: '返回<br>房间',      act: () => zoomTo(1) },
+    { id: 'eject',   r: [1184, 836, 1214, 852], hint: '取出磁带查看详情', act: () => openTape() },
+    { id: 'door',    r: [1232, 806, 1472, 846], hint: '取出磁带查看详情', act: () => openTape() },
+    { id: 'power',   r: [1184, 864, 1212, 891], hint: '返回房间', badge: '返回<br>房间',      act: () => zoomTo(1) },
+    { id: 'vol-down', r: [1492, 850, 1514, 863], hint: '降低音量', act: () => showVolume(Sound.volume(-1)) },
+    { id: 'vol-up',   r: [1515, 850, 1538, 863], hint: '提高音量', act: () => showVolume(Sound.volume(1)) },
   ].map(b => ({ ...b, vcr: true, x0: b.r[0], y0: b.r[1], x1: b.r[2], y1: b.r[3] }));
   const VP_BTN = {
-    play: ['Pause / play', () => vpPause()], ff: ['Fast forward', () => vpSeek(1)], rew: ['Rewind', () => vpSeek(-1)],
-    stop: ['Stop the tape', () => vpStop()], eject: ['Eject the tape', () => vpStop()], door: ['Eject the tape', () => vpStop()],
-    power: ['Turn off the TV', null], 'ch-up': ['Stop the tape', () => vpEnd()], 'ch-down': ['Stop the tape', () => vpEnd()],
-    rec: ['Stop', () => vpStop()],
+    play: ['暂停 / 播放', () => vpPause()], ff: ['快进', () => vpSeek(1)], rew: ['后退', () => vpSeek(-1)],
+    stop: ['停止播放', () => vpStop()], eject: ['退出磁带', () => vpStop()], door: ['退出磁带', () => vpStop()],
+    power: ['关闭电视', null], 'ch-up': ['停止播放', () => vpEnd()], 'ch-down': ['停止播放', () => vpEnd()],
+    rec: ['停止', () => vpStop()],
   };
   VCR.forEach(b => { if (VP_BTN[b.id]) { b.vpHint = VP_BTN[b.id][0]; b.vpAct = VP_BTN[b.id][1]; } });
   const vcrPress = b => (VP.on && b.vpAct ? b.vpAct : b.act)();
-  const vcrHint = b => VP.on && b.vpHint ? (VP.cam && b.id !== 'power' ? (b.id === 'play' ? 'Freeze frame' : b.id === 'ff' || b.id === 'rew' ? '' : 'Stop recording') : b.vpHint) : b.hint;
+  const vcrHint = b => VP.on && b.vpHint ? (VP.cam && b.id !== 'power' ? (b.id === 'play' ? '定格画面' : b.id === 'ff' || b.id === 'rew' ? '' : '停止录制') : b.vpHint) : b.hint;
   const vcrAt = e => S.tv && !VP.close && document.body.classList.contains('gallery') ? VCR.find(b => inRect(e, b)) || null : null;
 
   // the tape goes into the set: the picture rolls over to it (same hiccup as a channel change), the camera leans in
@@ -1744,8 +1744,8 @@ void main(){
     Sound.key();
     ({ rew: () => vpSeek(-1), ff: () => vpSeek(1), play: () => vpPause(), stop: () => vpStop() })[b.dataset.vp]();
   });
-  VP.v.addEventListener('play', () => { document.getElementById('vpPlay').textContent = '❚❚ Pause'; });
-  VP.v.addEventListener('pause', () => { if (VP.paused) document.getElementById('vpPlay').textContent = '▶ Play'; });
+  VP.v.addEventListener('play', () => { document.getElementById('vpPlay').textContent = '❚❚ 暂停'; });
+  VP.v.addEventListener('pause', () => { if (VP.paused) document.getElementById('vpPlay').textContent = '▶ 播放'; });
   // what the tube shows: the video letterboxed (it's wider than the tube), the VCR's own on-screen text over it
   function vpDraw() {
     const c = VP.c, v = VP.v;
@@ -2296,7 +2296,7 @@ void main(){
     if (!e.target.closest('.tape-nav, .sticker, .tside')) closeTape();
   });
   // the sticker: the tape goes into the VCR and plays its walkthrough; tilts toward the cursor like a loose bit of paper
-  const comingSoon = () => { hint('This tape is still being recorded. Coming soon'); clearTimeout(sticker._h); sticker._h = setTimeout(() => hint(''), 2400); };
+  const comingSoon = () => { hint('该作品正在准备中，敬请期待'); clearTimeout(sticker._h); sticker._h = setTimeout(() => hint(''), 2400); };
   const tapeOk = {};
   async function hasTape(path) {   // is the clip uploaded yet? (asked once per tape)
     if (!path) return false;
@@ -2349,7 +2349,7 @@ void main(){
   }, { passive: true });
   // the status line's last word: games and design mixed, swapped with a small glitch every few seconds
   (() => {
-    const el = document.getElementById('statusWord'), WORDS = ['missions', 'projects', 'quests', 'websites'];
+    const el = document.getElementById('statusWord'), WORDS = ['作品', '项目', '设计', '创作'];
     let i = 0;
     const fitWidth = () => {   // as wide as the longest word, so nothing to its left ever shifts
       const keep = el.textContent; let w = 0;
@@ -2402,7 +2402,7 @@ void main(){
       if (!pagerLayer.classList.contains('open')) return;
       pagerEl.classList.remove('buzz', 'ring'); void pagerEl.offsetWidth; pagerEl.classList.add('buzz', 'ring');
       Sound.buzz(); setTimeout(() => Sound.beep(), 650);   // vibrates, then bee-beep
-      pgType(`${PAGES_PG.length} NEW MESSAGES`, 'INCOMING', '');   // two lines like every other screen, each level with its icon
+      pgType(`${PAGES_PG.length} 条新消息`, '收到消息', '');   // two lines like every other screen, each level with its icon
       setTimeout(() => { if (pagerLayer.classList.contains('open')) pgShow(0); }, 1500);
     }, 700);
   }
@@ -2420,9 +2420,9 @@ void main(){
   document.querySelector('.contacts').addEventListener('click', e => { e.preventDefault(); openPager(); });
   document.getElementById('pagerClose').addEventListener('click', closePager);
   pagerLayer.addEventListener('click', e => { if (!e.target.closest('.pager')) closePager(); });
-  const PG_HINTS = { prev: () => 'Previous contact', next: () => 'Next contact',
-    copy: () => ['Copy the email', 'Copy the number', 'Copy the link'][pgCur],
-    open: () => ['Write an email', 'Message on WhatsApp', 'Open LinkedIn'][pgCur] };
+  const PG_HINTS = { prev: () => '上一条联系方式', next: () => '下一条联系方式',
+    copy: () => ['复制邮箱', '复制号码', '复制链接'][pgCur],
+    open: () => ['发送邮件', '通过 WhatsApp 发送消息', '打开 LinkedIn'][pgCur] };
   const pgLcd = pagerEl.querySelector('.pg-lcd');
   pgLcd.addEventListener('pointerenter', () => hint(PG_HINTS.open()));
   pgLcd.addEventListener('pointerleave', () => hint(''));
@@ -2438,7 +2438,7 @@ void main(){
     else if (a === 'next') pgShow(pgCur + 1);
     if (a === 'prev' || a === 'next') hint(PG_HINTS[a]());
     if (a === 'copy') {
-      try { await navigator.clipboard.writeText(pg.copy); Sound.confirm(); pgType('COPIED', pg.head, '✓'); } catch (err) { pgType('COPY FAILED', pg.head, ''); }
+      try { await navigator.clipboard.writeText(pg.copy); Sound.confirm(); pgType('已复制', pg.head, '✓'); } catch (err) { pgType('复制失败', pg.head, ''); }
       setTimeout(() => { if (pagerLayer.classList.contains('open') && PAGES_PG[pgCur] === pg) pgShow(pgCur); }, 1400);
     } else if (a === 'open') window.open(pg.href, pg.href.startsWith('mailto:') ? '_self' : '_blank', 'noopener');
   }));
@@ -2461,7 +2461,7 @@ void main(){
   const lettersOf = it => [it.letter, it.letter2].filter(Boolean);
   const TOTAL_LETTERS = () => LETTER_ITEMS.reduce((n, it) => n + lettersOf(it).length, 0);
   const lettersDone = () => revealed.size === LETTER_ITEMS.length;
-  function syncNamed() { document.body.classList.toggle('named', lettersDone()); logo.setAttribute('aria-label', lettersDone() ? NAME : 'Find my name'); }
+  function syncNamed() { document.body.classList.toggle('named', lettersDone()); logo.setAttribute('aria-label', lettersDone() ? NAME : '发现我的名字'); }
   function revealLetter(it) {
     if (revealed.has(it.id)) return;
     revealed.add(it.id);
@@ -2470,8 +2470,8 @@ void main(){
     const left = TOTAL_LETTERS() - LETTER_ITEMS.filter(i => revealed.has(i.id)).reduce((n, i) => n + lettersOf(i).length, 0);
     syncNamed();
     const twin = it.letter2 && it.letter2 === it.letter;   // the "ii" of Dmitrii: one circle counts twice
-    if (left === 0) sayThought('That’s every letter. Now I know whose room this is.', 9000);
-    else sayThought(`A circled “${it.letter}”${twin ? ' (make that two)' : ''}. ${left} letter${left > 1 ? 's' : ''} to go.`, 6000);
+    if (left === 0) sayThought('已经找到全部字母，现在知道这是谁的房间了。', 9000);
+    else sayThought(`找到圈出的字母 “${it.letter}”${twin ? '（有两个）' : ''}，还差 ${left} 个字母。`, 6000);
   }
   let goldSeen = false;
   goldSeen = !!saved.gold;
@@ -2586,9 +2586,9 @@ void main(){
     goldSeen = true; saveGame();
     showSheet({
       gold: true,
-      title: 'YOU KNOW MY NAME', printTitle: true,
+      title: '你知道我的名字了', printTitle: true,
       big: '吴林骏',
-      text: ['Mystery solved. Now let’s make something great & creative together.', `Write to me at ${CONTACT.email}, and be sure to save my contact. You’ll need it.`],
+      text: ['谜底揭晓，期待一起创造有趣的作品。', `欢迎通过 ${CONTACT.email} 与我联系。`],
       sig: '— W.L.J.',
     }, true);
   }
@@ -2668,7 +2668,7 @@ void main(){
   function toggleLamp() {
     lamp.on = !lamp.on;
     if (lamp.on) lamp.flickerUntil = performance.now() + 420;
-    tagText.innerHTML = lamp.on ? 'Switch off<br>the lamp' : 'Switch on<br>the lamp';
+    tagText.innerHTML = lamp.on ? '关闭<br>台灯' : '打开<br>台灯';
     Sound.lamp(lamp.on);
   }
   function itemAt(e) {
@@ -2800,15 +2800,15 @@ void main(){
     const missed = found && it.letter && !revealed.has(it.id);   // seen, but its letter slipped past: open it again
     return found
       ? `<button class="nb-item found${missed ? ' missed' : ''}" data-id="${it.id}" style="${pos}"><span class="pic">${pic}</span><span class="cap">${esc(title)}</span></button>`
-      : `<div class="nb-item locked" style="${pos}" aria-label="Not found yet"><span class="pic">${pic}</span><span class="cap"></span></div>`;
+      : `<div class="nb-item locked" style="${pos}" aria-label="尚未发现"><span class="pic">${pic}</span><span class="cap"></span></div>`;
   }
   function pageHTML(p) {
     const items = NB_ORDER.slice(p * PER_PAGE, p * PER_PAGE + PER_PAGE);
-    const head = p === 0 ? `<div class="nb-head">Memories</div>`
-               : p % 2 ? `<div class="nb-head">${explored.size} of ${ITEMS.length}</div>` : '';
+    const head = p === 0 ? `<div class="nb-head">探索记录</div>`
+               : p % 2 ? `<div class="nb-head">已发现 ${explored.size} / ${ITEMS.length}</div>` : '';
     const grid = `<div class="nb-grid" aria-hidden="true">${SLOTS.map((_, i) => `<span class="cell"><b>${String(p * PER_PAGE + i + 1).padStart(2, '0')}</b></span>`).join('')}</div>`;
     const body = items.length ? grid + items.map((it, i) => itemHTML(it, SLOTS[i])).join('')
-               : `<div class="nb-head" style="top:44%;text-align:center;opacity:.55">to be continued&hellip;</div>`;
+               : `<div class="nb-head" style="top:44%;text-align:center;opacity:.55">未完待续&hellip;</div>`;
     return head + body;
   }
   let lastL = '', lastR = '';
@@ -3019,7 +3019,7 @@ void main(){
     const d = new Date(), pad = n => String(n).padStart(2, '0');
     g.fillStyle = '#6b5640'; g.font = `600 ${w * .026}px Inter, sans-serif`; g.textBaseline = 'middle';
     if ('letterSpacing' in g) g.letterSpacing = '1.5px';
-    g.textAlign = 'left'; g.fillText('CASE FILE NO.', -cw / 2 + cw * .055, -ch / 2 + ch * .22);
+    g.textAlign = 'left'; g.fillText('档案编号', -cw / 2 + cw * .055, -ch / 2 + ch * .22);
     g.textAlign = 'right'; g.fillText(`${pad(d.getDate())} ${pad(d.getMonth() + 1)} ${d.getFullYear()}`, cw / 2 - cw * .055, -ch / 2 + ch * .22);
     if ('letterSpacing' in g) g.letterSpacing = '0px';
     g.strokeStyle = 'rgba(60,40,20,.55)'; g.lineWidth = 1;
@@ -3042,7 +3042,7 @@ void main(){
     gl.addColorStop(0, 'rgba(255,255,255,.08)'); gl.addColorStop(.4, 'rgba(255,255,255,0)');
     g.fillStyle = gl; g.fillRect(sx, sy, sq, sq * .9);
     g.fillStyle = '#1e140c'; g.font = `${w * .046}px ${hand}`; g.textAlign = 'right'; g.textBaseline = 'middle';
-    g.save(); g.translate(pw / 2 - pw * .09, ph / 2 - (ph - m - sq * .9) / 2); g.rotate(-1.5 * deg); g.fillText('Who are u?', 0, 0); g.restore();
+    g.save(); g.translate(pw / 2 - pw * .09, ph / 2 - (ph - m - sq * .9) / 2); g.rotate(-1.5 * deg); g.fillText('你是谁？', 0, 0); g.restore();
     // tape across the top-right corner
     g.save(); g.translate(pw / 2 - pw * .04, -ph / 2 + ph * .05); g.rotate(-60 * deg);
     const tw = pw * .36, th = pw * .135;
@@ -3112,7 +3112,7 @@ void main(){
   function openNbList() {
     nbRun++;
     const cells = NB_ORDER.map((it, i) => `<div class="nb-cell"><b>${String(i + 1).padStart(2, '0')}</b>${itemHTML(it, { x: 0, y: 0, dx: 0, dy: 0, r: SLOTS[i % 9].r * .6, cr: 0 })}</div>`).join('');
-    nbSheet.innerHTML = `<div class="nb-sheet-head"><span>Memories</span><span>${explored.size} of ${ITEMS.length}</span></div><div class="nb-cells">${cells}</div>`;
+    nbSheet.innerHTML = `<div class="nb-sheet-head"><span>探索记录</span><span>已发现 ${explored.size} / ${ITEMS.length}</span></div><div class="nb-cells">${cells}</div>`;
     nbSheet.scrollTop = 0;
     nbLayer.classList.remove('closing'); nbLayer.classList.add('list', 'open'); nbLayer.setAttribute('aria-hidden', 'false');
     hovered = null; tag.classList.remove('show'); canvas.classList.remove('hot');
@@ -3219,7 +3219,7 @@ void main(){
     }
     saveGame();
     renderProgress();
-    if (fresh && explored.size === ITEMS.length) setTimeout(() => sayThought('I think I\u2019ve seen everything here.', 9000), it.say ? 5200 : 3400);
+    if (fresh && explored.size === ITEMS.length) setTimeout(() => sayThought('这里的物件都探索过了。', 9000), it.say ? 5200 : 3400);
   }
 
   canvas.addEventListener('mousemove', e => {
@@ -3229,7 +3229,7 @@ void main(){
     let hot, label = '', it = null;
     const onGlass = S.zoomed && document.body.classList.contains('gallery') && overScreen(e);
     const btn = !onGlass && vcrAt(e);
-    if (onGlass) { hot = true; label = VP.on ? (VP.cam ? 'Stop<br>recording' : 'Eject<br>the tape') : '查看<br>作品'; }
+    if (onGlass) { hot = true; label = VP.on ? (VP.cam ? '停止<br>录制' : '退出<br>磁带') : '查看<br>作品'; }
     else if (btn) { hot = false; it = btn; }   // the set's buttons: just a hand; what they do shows at the bottom
     else {
       it = itemAt(e);
@@ -3389,7 +3389,7 @@ void main(){
   const tiltState = { zero: null, sum: [0, 0], held: [0, 0] };
   function setTilt(on) {
     tiltOn = on; tiltState.zero = null;
-    tiltBtn.textContent = on ? 'Tilt on' : 'Tilt off';
+    tiltBtn.textContent = on ? '重力感应开启' : '重力感应关闭';
     tiltBtn.setAttribute('aria-pressed', on);
   }
   // The phone's pose as a rotation matrix (rows, flat), not as its three angles: those jump about when the phone is
@@ -3454,10 +3454,10 @@ void main(){
       try { return await DeviceOrientationEvent.requestPermission(); } catch (err) { return 'error'; }
     };
     const reportTilt = answer => {
-      if (answer === 'denied') { sayThought('Motion is off. Reopen Safari, then tap Allow.', 9000); return; }
+      if (answer === 'denied') { sayThought('重力感应已关闭，请重新打开 Safari 并允许访问。', 9000); return; }
       setTimeout(() => {
         if (tiltOff) return;
-        sayThought(tiltSeen ? 'Tilt the phone to look around.' : 'This browser sends no motion data.', 5000);
+        sayThought(tiltSeen ? '倾斜手机可以环顾四周。' : '当前浏览器没有提供重力感应数据。', 5000);
       }, 1200);
     };
     canvas.addEventListener('touchend', async () => {   // the first touch on the room
@@ -3524,7 +3524,7 @@ void main(){
   let finalIdx = -1;
   function nextThought() {
     if (!S.zoomed && explored.size === ITEMS.length && !lettersDone()) {   // all seen, but letters slipped past
-      const nag = ['I\u2019ve seen everything\u2026 but a few letters slipped past me.', 'Some of those notes had circled letters. Memories might remember.'];
+      const nag = ['物件都看过了，还有几个字母没有找到。', '有些卡片上圈出了字母，可以在探索记录中查看。'];
       showThought(nag[(finalIdx = (finalIdx + 1) % 2)]);
       thoughtTimer = setTimeout(nextThought, 6500);
       return;
@@ -3562,7 +3562,7 @@ void main(){
     if (TOUCH && VP.on && VP.cam && VP.close && document.body.classList.contains('vcr-play')) {
       camTagP = imageToScreen(SCR.x1 - 42, SCR.y1 - 42, camTagP);
       tagPos.x = tagPos.tx = camTagP[0] * innerWidth; tagPos.y = tagPos.ty = camTagP[1] * innerHeight;
-      if (!tag.classList.contains('cam')) { tagText.innerHTML = 'Stop<br>recording'; tag.classList.add('cam', 'show'); }
+      if (!tag.classList.contains('cam')) { tagText.innerHTML = '停止<br>录制'; tag.classList.add('cam', 'show'); }
     } else if (tag.classList.contains('cam')) { tag.classList.remove('cam', 'show'); camTagP = null; }
     tagPos.x += (tagPos.tx - tagPos.x) * .18; tagPos.y += (tagPos.ty - tagPos.y) * .18;
     tag.style.transform = `translate(${tagPos.x}px, ${tagPos.y}px)`;
@@ -3647,7 +3647,7 @@ void main(){
     requestAnimationFrame(frame);
     setTimeout(() => document.body.classList.add('ready'), tuned ? 60 : 900);   // tuned in: the interface comes on with the picture
     restoreMemories();
-    thoughtTimer = setTimeout(TOUCH ? () => sayThought('Drag to look. Tap to explore.', 7000) : nextThought, 1800);
+    thoughtTimer = setTimeout(TOUCH ? () => sayThought('拖动查看房间，点击探索物件。', 7000) : nextThought, 1800);
     try { await Promise.all(['46px VT323', '700 84px "Space Grotesk"', '400 20px "Space Grotesk"'].map(f => document.fonts.load(f))); } catch (e) {}
     // opened by double click (file://): browsers won't let WebGL read local files, so load the embedded copies
     if (location.protocol === 'file:' && !window.PROJECT_DATA) {
@@ -3721,7 +3721,7 @@ void main(){
       if (ctx) master.gain.setTargetAtTime(on ? .9 * vf() : 0, ctx.currentTime, .35);
       btn.classList.toggle('on', on);
       btn.setAttribute('aria-pressed', on);
-      btn.querySelector('.lbl').textContent = on ? 'Sound on' : 'Sound off';
+      btn.querySelector('.lbl').textContent = on ? '声音开启' : '声音关闭';
     }
     btn.addEventListener('click', () => set(!on));
     function volume(d) {   // returns the new level (0 = muted)
