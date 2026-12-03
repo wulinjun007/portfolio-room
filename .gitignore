@@ -1,0 +1,7 @@
+node_modules
+**/node_modules
+portfolio-content/dist/
+**/*.tsbuildinfo
+portfolio-content/bridge-test.html
+.DS_Store
+

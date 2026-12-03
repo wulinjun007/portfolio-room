@@ -1,0 +1,7 @@
+html, body, #root { width: 100%; height: 100%; min-height: 0; overflow: hidden; background: transparent; }
+.viewer-error { position: fixed; inset: 0; display: grid; place-content: center; gap: 1rem; color: #fff; background: #111; font: 16px sans-serif; text-align: center; }
+.viewer-error button { cursor: pointer; padding: .6rem 1rem; }
+.detail-video-shortcuts { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
+.detail-video-shortcuts a { display: inline-flex; flex-direction: column; gap: 4px; min-width: 180px; padding: 12px 15px; border: 1px solid rgba(240,178,90,.42); border-radius: 9px; background: #222323; color: #f4cc94; text-decoration: none; font-size: 14px; }
+.detail-video-shortcuts a:hover, .detail-video-shortcuts a:focus-visible { background: #34302a; outline: 2px solid #efbb70; outline-offset: 2px; }
+.detail-video-shortcuts small { color: #aaa; font-size: 12px; }
